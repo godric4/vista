@@ -4,7 +4,7 @@
 
 Phase 1 started from the clean `godric4/vista` remote default branch `main` at `0bb7beb`. The older local checkout contained uncommitted layout, dashboard, and login changes and was left untouched. Development took place in an independent clone on `feature/portfolio-modernization`.
 
-Vista already used Next.js App Router, TypeScript, Tailwind CSS, and pnpm. Keeping App Router avoids a migration and gives the portfolio pre-rendered pages, metadata, project slug routes, and a clear place for future case studies, blog posts, and server-side contact. Phase 1 uses typed local data. The disconnected Sanity scaffold and its dependencies were removed from the Phase 1 runtime. Phase 2 can add the integration against the typed data contract. GitHub shows Production deployment records and the repository advertises a Vercel site. No deployment settings changed.
+Vista already used Next.js App Router, TypeScript, Tailwind CSS, and pnpm. Keeping App Router avoids a migration and gives the portfolio pre-rendered pages, metadata, project slug routes, and a clear place for future case studies and blog posts. Phase 1 uses typed local data. The disconnected Sanity scaffold and its dependencies were removed from the Phase 1 runtime. Phase 2 can add the integration against the typed data contract. GitHub shows Production deployment records and the repository advertises a Vercel site. No deployment settings changed.
 
 ## Design and routes
 
@@ -19,7 +19,7 @@ Phase 2 sets a permanent Espresso & Cream palette and removes the Phase 1 theme 
 | Secondary text | `#B5A497` |
 | Border | `#40342C` |
 
-Existing `/`, `/#top`, `/#projects`, `/#about`, and `/#contact` URLs still work. Professional experience and education are directly readable alongside skills and interests. The new archive and project details live at `/projects` and `/projects/[slug]`. The same typed models support optional case study links and screenshot galleries. Extend each existing project slug with an approved case study when available. Reserve `/blog` and `/blog/[slug]` for published articles with slugs, titles, summaries, publication dates, and typed body content. There is no public blog route until it has approved content.
+Existing `/`, `/#top`, `/#projects`, `/#about`, and `/#contact` URLs still work. Professional experience is directly readable alongside technical skills. The new archive and project details live at `/projects` and `/projects/[slug]`. The same typed models support optional case study links and screenshot galleries. Extend each existing project slug with an approved case study when available. Reserve `/blog` and `/blog/[slug]` for published articles with slugs, titles, summaries, publication dates, and typed body content. There is no public blog route until it has approved content.
 
 ## Content and contact
 
@@ -29,4 +29,6 @@ Kivesta’s local source supports the documented frontend architecture, dashboar
 
 Keep project data in `src/lib/data.ts`. Typed case-study sections fit the current content and keep the editing workflow in one place. Markdown or MDX can be reconsidered if longer articles justify it.
 
-The browser contact form retains the existing EmailJS service and template fields. It validates required values, trims input, applies length limits, keeps values on failure, and includes a basic hidden-field spam filter. Provider-side controls remain the authority for origin restrictions and rate limits. The direct email and résumé request use the existing public address.
+The homepage pairs the hero headline with its supporting copy and actions on wide screens. The About section combines the profile, professional experience, and technical skills in one reading sequence, while retaining the original experience anchor.
+
+Contact uses direct WhatsApp, email, and telephone links built from the verified public profile details. GitHub and LinkedIn remain available in the footer. No contact service or environment configuration is required.

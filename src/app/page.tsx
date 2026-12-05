@@ -1,25 +1,33 @@
 import type { Metadata } from 'next'
-import { ArrowDown, ArrowRight, ArrowUpRight, Mail, Phone } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, Mail, MessageCircleMore, Phone } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
-import Contact from '@/components/Contact'
 import { ProjectCard } from '@/components/project-card'
-import { education, experience, interests, profile, projects, skills } from '@/lib/data'
+import { experience, profile, projects, skills } from '@/lib/data'
 
 export const metadata: Metadata = { alternates: { canonical: '/' } }
+
+const phoneDigits = profile.phone.replace(/\D/g, '')
+const contactOptions = [
+  { label: 'WhatsApp', detail: 'Open a conversation', Icon: MessageCircleMore, href: `https://wa.me/${phoneDigits}` },
+  { label: 'Email', detail: profile.email, Icon: Mail, href: `mailto:${profile.email}` },
+  { label: 'Call', detail: profile.phone, Icon: Phone, href: `tel:+${phoneDigits}` },
+]
 
 export default function Page() {
   return (
     <main id="main" tabIndex={-1}>
       <section id="top" className="hero frame" aria-labelledby="hero-title">
-        <p className="eyebrow hero-label">{profile.name} <span aria-hidden="true">/</span> {profile.role}</p>
-        <h1 id="hero-title">Turning ideas into<br className="hero-break" /> <em>digital experiences.</em></h1>
-        <p>I build responsive interfaces, backend systems, and software that helps teams get work done.</p>
-        <div className="actions">
-          <a className="button primary" href="#projects">View projects <ArrowDown size={17} aria-hidden="true" /></a>
-          {profile.resume ? <a className="button secondary" href={profile.resume}>View résumé</a>
-            : <a className="button secondary" href={`mailto:${profile.email}?subject=R%C3%A9sum%C3%A9%20request`}>Request résumé</a>}
-          <a className="text-action" href="#contact">Get in touch <ArrowUpRight size={17} aria-hidden="true" /></a>
+        <div>
+          <p className="eyebrow hero-label">{profile.name} <span aria-hidden="true">/</span> {profile.role}</p>
+          <h1 id="hero-title">Building practical software.<br /> <em>Solving real-world problems.</em></h1>
+        </div>
+        <div className="hero-intro">
+          <p>I build modern web applications, responsive interfaces and reliable backend systems with a focus on usability and maintainability.</p>
+          <div className="actions">
+            <a className="button primary" href="#projects">View projects <ArrowDown size={17} aria-hidden="true" /></a>
+            <a className="text-action" href="#contact">Get in touch <ArrowUpRight size={17} aria-hidden="true" /></a>
+          </div>
         </div>
       </section>
 
@@ -33,40 +41,27 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="frame section split" id="about" tabIndex={-1} aria-labelledby="about-title">
-        <div>
-          <Image className="about-portrait" src="/pic.png" alt={profile.name} width={144} height={144} />
-          <h2 id="about-title">About me</h2>
-          <p>{profile.summary}</p>
+      <section className="frame section about" id="about" tabIndex={-1} aria-labelledby="about-title">
+        <div className="about-intro">
+          <Image className="about-portrait" src="/pic.png" alt={profile.name} width={112} height={112} />
+          <div>
+            <h2 id="about-title">About me</h2>
+            <p>{profile.summary}</p>
+          </div>
         </div>
-        <div className="about-skills">
-          <h3>Technical skills</h3>
-          <ul className="tags">{skills.map((skill) => <li key={skill}>{skill}</li>)}</ul>
-          <h3>Interests</h3>
-          <ul className="tags">{interests.map((interest) => <li key={interest}>{interest}</li>)}</ul>
-        </div>
-      </section>
-
-      <section className="frame section split" id="experience" tabIndex={-1} aria-labelledby="experience-title">
-        <div>
-          <h2 id="experience-title">Professional experience</h2>
+        <section className="about-block" id="experience" aria-labelledby="experience-title">
+          <h3 id="experience-title">Professional experience</h3>
           {experience.map((entry) => (
             <div className="entry" key={entry.title}>
-              <h3>{entry.title}</h3>
+              <h4>{entry.title}</h4>
               <p className="entry-meta">{entry.organization} · {entry.period}</p>
               {entry.description && <p>{entry.description}</p>}
             </div>
           ))}
-        </div>
-        <div>
-          <h2>Education and certifications</h2>
-          {education.map((entry) => (
-            <div className="entry" key={entry.title}>
-              <h3>{entry.title}</h3>
-              <p className="entry-meta">{entry.organization} · {entry.period}</p>
-              {entry.description && <p>{entry.description}</p>}
-            </div>
-          ))}
+        </section>
+        <div className="about-block">
+          <h3>Technical skills</h3>
+          <ul className="tags">{skills.map((skill) => <li key={skill}>{skill}</li>)}</ul>
         </div>
       </section>
 
@@ -79,14 +74,19 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="frame section split contact" id="contact" tabIndex={-1} aria-labelledby="contact-title">
-        <div className="contact-details">
-          <h2 id="contact-title">Let’s talk</h2>
-          <p>Have a project or an opportunity in mind?</p>
-          <a className="text-action" href={`mailto:${profile.email}`}><Mail size={18} aria-hidden="true" /> {profile.email}</a>
-          <a className="text-action" href={`tel:${profile.phone.replace(/ /g, '')}`}><Phone size={18} aria-hidden="true" /> {profile.phone}</a>
-        </div>
-        <Contact />
+      <section className="frame section contact" id="contact" tabIndex={-1} aria-labelledby="contact-title">
+        <h2 id="contact-title">Let&apos;s build something together.</h2>
+        <p>Have a project in mind, a collaboration opportunity or simply want to connect? Reach out directly.</p>
+        <ul className="contact-options">
+          {contactOptions.map(({ label, detail, Icon, href }) => (
+            <li key={label}>
+              <a className="contact-option" href={href}>
+                <Icon size={23} aria-hidden="true" />
+                <span><strong>{label}</strong><span className="contact-detail">{detail}</span></span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </section>
     </main>
   )

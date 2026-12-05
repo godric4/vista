@@ -10,7 +10,6 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@emailjs/browser": "^4.4.1",
     "@fontsource-variable/geist": "^5",
     "@fontsource-variable/jetbrains-mono": "^5",
     "@fontsource-variable/space-grotesk": "^5",

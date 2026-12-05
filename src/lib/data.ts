@@ -24,8 +24,6 @@ type Profile = {
   summary: string
   email: string
   phone: string
-  location: string
-  resume?: string
   socials: readonly { label: string; href: string }[]
 }
 
@@ -39,10 +37,9 @@ type TimelineEntry = {
 export const profile: Profile = {
   name: 'Godric Ikeji',
   role: 'Software developer',
-  summary: 'I’m a software developer based in Lagos, Nigeria. My work spans responsive frontend applications, API development, and collaborative software products.',
+  summary: 'I’m a software developer based in Lagos, Nigeria. I build responsive applications and APIs, and work with product teams to turn business workflows into usable software.',
   email: 'godricikeji@gmail.com',
   phone: '+234 916 0932 246',
-  location: 'Lagos, Nigeria',
   socials: [
     { label: 'GitHub', href: 'https://github.com/godric4' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/godricikeji/' },
@@ -55,8 +52,6 @@ export const skills = [
   'Git', 'REST APIs', 'GraphQL', 'Responsive design', 'Jest', 'React Testing Library', 'CI/CD fundamentals',
 ]
 
-export const interests = ['Chess', 'UI/UX design', 'Learning new technologies', 'Gaming']
-
 export const experience: readonly TimelineEntry[] = [
   {
     title: 'Freelance Frontend Developer',
@@ -64,21 +59,6 @@ export const experience: readonly TimelineEntry[] = [
     period: '2023–present',
     description: 'Builds responsive websites and web applications for startups and small businesses, with ongoing maintenance and interface improvements.',
   },
-]
-
-export const education: readonly TimelineEntry[] = [
-  {
-    title: 'B.Eng. Electrical/Electronics Engineering',
-    organization: 'Caritas University, Enugu',
-    period: '2012–2017',
-  },
-  {
-    title: 'Google Africa Developer Scholarship',
-    organization: 'Google / Andela',
-    period: '2020–2021',
-    description: 'Web development program covering JavaScript and modern frontend technologies.',
-  },
-  { title: 'Online coursework', organization: 'Udemy', period: '2020–present' },
 ]
 
 const screenshot = (src: string, alt: string): ProjectImage => ({ src, alt, kind: 'screenshot' })
