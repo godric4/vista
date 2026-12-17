@@ -10,7 +10,6 @@ export interface Project {
   description: string
   category: string
   stack: readonly string[]
-  status: 'Public demo' | 'Live' | 'Live preview · Active development' | 'In development · Backend'
   featured: boolean
   caseStudy?: readonly { heading: string; text?: string; points?: readonly string[] }[]
   gallery: readonly ProjectImage[]
@@ -47,10 +46,11 @@ export const profile: Profile = {
   ],
 }
 
-export const skills = [
-  'JavaScript', 'TypeScript', 'React', 'Next.js', 'Shopify', 'HTML', 'CSS', 'Tailwind CSS',
-  'Git', 'REST APIs', 'GraphQL', 'Responsive design', 'Jest', 'React Testing Library', 'CI/CD fundamentals',
-]
+export const skills = {
+  Frontend: ['JavaScript', 'TypeScript', 'React', 'Next.js', 'Shopify', 'HTML', 'CSS', 'Tailwind CSS', 'Responsive design'],
+  'Backend & data': ['Node.js', 'Express', 'Prisma', 'PostgreSQL', 'REST APIs', 'GraphQL'],
+  'Testing & delivery': ['Git', 'Jest', 'React Testing Library', 'CI/CD fundamentals'],
+}
 
 export const experience: readonly TimelineEntry[] = [
   {
@@ -66,20 +66,19 @@ const screenshot = (src: string, alt: string): ProjectImage => ({ src, alt, kind
 export const projects: readonly Project[] = [
   {
     slug: 'kivesta', title: 'Kivesta', category: 'Business management · CRM · PWA',
-    status: 'Live preview · Active development', featured: true,
+    featured: true,
     description: 'A mobile-first workspace for small businesses to record sales, manage customers, and track credit and outstanding payments.',
     stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'PostgreSQL', 'Dexie.js', 'IndexedDB', 'PWA'],
     gallery: [screenshot('/projects/kivesta-workspace.webp', 'Kivesta workspace overview with sales, customer records, outstanding payments, and payment charts')],
-    links: { demo: 'https://kivesta.vercel.app/' },
+    links: { demo: 'https://kivesta.online/' },
     caseStudy: [
       { heading: 'Problem and approach', text: 'Small businesses need a straightforward way to track sales and what customers owe. Kivesta brings those records into a mobile-first workspace designed with intermittent connectivity in mind.' },
       { heading: 'What the preview shows', points: ['Sales, customer, and outstanding balance workflows', 'An overview dashboard for sales activity and payment collection', 'Reporting and a customer credit workflow'] },
       { heading: 'My contributions', text: 'I worked on frontend development as part of the product team.', points: ['Frontend architecture, project structure, and responsive interfaces', 'Authentication and onboarding interfaces', 'Dashboard and business management screens', 'PWA foundations, backend integration requirements, and technical documentation'] },
-      { heading: 'Development status', text: 'The project is in active development. The preview uses a browser-local demo workspace. Production offline synchronisation remains unverified.' },
     ],
   },
   {
-    slug: 'collaboboard', title: 'CollaboBoard', category: 'Productivity · Task management', status: 'Live',
+    slug: 'collaboboard', title: 'CollaboBoard', category: 'Productivity · Task management',
     description: 'A Kanban-style workspace for organizing tasks into columns, tracking priorities and due dates, and keeping work visible.',
     stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Zustand'], featured: true,
     gallery: [
@@ -95,37 +94,38 @@ export const projects: readonly Project[] = [
   },
   {
     slug: 'phoenix-sms', title: 'Phoenix SMS', category: 'Education technology · School administration',
-    status: 'In development · Backend', featured: false,
-    description: 'A school management system in backend development, focused on student records, assessments, grading, and academic reports.',
-    stack: ['Node.js', 'Express', 'TypeScript', 'Prisma', 'PostgreSQL'], gallery: [],
+    featured: true,
+    description: 'A school management system focused on student records, assessments, grading, and academic reports.',
+    links: { demo: 'https://phoenix-sms.vercel.app/' },
+    stack: ['Node.js', 'Express', 'TypeScript', 'Prisma', 'PostgreSQL'], gallery: [screenshot('/projects/phoenix.webp', 'Phoenix school management homepage with portal access')],
     caseStudy: [
       { heading: 'Problem and approach', text: 'Schools need a consistent workflow for academic records, assessment processing, and report publication. The current work focuses on the data model, business rules, and REST API.' },
       { heading: 'Development scope', points: ['Student and teacher records, classes, subjects, sessions, and terms', 'Configurable assessments and grading', 'Report generation, approval, and publishing workflows'] },
     ],
   },
   {
-    slug: 'lorine', title: 'E-commerce Platform', category: 'E-commerce', status: 'Public demo',
+    slug: 'lorine', title: "Lorine", category: 'E-commerce',
     description: 'A storefront for searching and browsing products, reviewing their details, and adding items to a shopping cart.',
     stack: ['React'], featured: false,
     gallery: [screenshot('/projects/lorine.webp', 'Lorine dessert storefront and its featured products')],
     links: { demo: 'https://lorinecakes.netlify.app', github: 'https://github.com/godric4/lorine' },
   },
   {
-    slug: 'allure', title: 'Beauty Parlor', category: 'Beauty services', status: 'Public demo',
+    slug: 'allure', title: "Allure by Rita", category: 'Beauty services',
     description: 'A beauty parlor website featuring services, pricing, and booking.',
     stack: [], featured: false,
     gallery: [screenshot('/projects/allure.webp', 'Allure by Rita’s beauty services website')],
     links: { demo: 'https://allurebyrita.vercel.app/' },
   },
   {
-    slug: 'bar-and-lounge', title: 'Bar & Lounge Website', category: 'Hospitality', status: 'Public demo',
+    slug: 'bar-and-lounge', title: 'Godriche Bar & Lounge', category: 'Hospitality',
     description: 'A responsive venue website that introduces the lounge and presents its menu and events.',
     stack: ['JavaScript'], featured: false,
     gallery: [screenshot('/projects/bar-and-lounge.webp', 'The Godriché Bar and Lounge homepage')],
     links: { demo: 'https://godrichelounge.netlify.app/' },
   },
   {
-    slug: 'content-marketer-portfolio', title: 'Portfolio Website', category: 'Personal portfolio', status: 'Public demo',
+    slug: 'content-marketer-portfolio', title: "Sylvia Omachi", category: 'Personal portfolio',
     description: 'A portfolio site for content marketer Sylvia Omachi.',
     stack: [], featured: false,
     gallery: [screenshot('/sy.png', 'Sylvia Omachi’s content marketing portfolio homepage')],

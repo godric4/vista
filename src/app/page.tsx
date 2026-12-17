@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { ArrowDown, ArrowRight, ArrowUpRight, Mail, MessageCircleMore, Phone } from 'lucide-react'
-import Image from 'next/image'
 import Link from 'next/link'
 import { ProjectCard } from '@/components/project-card'
 import { experience, profile, projects, skills } from '@/lib/data'
@@ -19,33 +18,44 @@ export default function Page() {
     <main id="main" tabIndex={-1}>
       <section id="top" className="hero frame" aria-labelledby="hero-title">
         <div>
-          <p className="eyebrow hero-label">{profile.name} <span aria-hidden="true">/</span> {profile.role}</p>
-          <h1 id="hero-title">Building practical software.<br /> <em>Solving real-world problems.</em></h1>
-        </div>
-        <div className="hero-intro">
-          <p>I build modern web applications, responsive interfaces and reliable backend systems with a focus on usability and maintainability.</p>
+          <p className="eyebrow hero-label">{profile.role} / Lagos, Nigeria</p>
+          <h1 id="hero-title">Godric<br />Ikeji<span>.</span></h1>
+          <div className="hero-intro">
+          <p>I build web applications and APIs for everyday work, from tracking sales to managing school records.</p>
           <div className="actions">
             <a className="button primary" href="#projects">View projects <ArrowDown size={17} aria-hidden="true" /></a>
-            <a className="text-action" href="#contact">Get in touch <ArrowUpRight size={17} aria-hidden="true" /></a>
+            <a className="text-action" href={contactOptions[0].href}>Chat on WhatsApp <ArrowUpRight size={17} aria-hidden="true" /></a>
           </div>
+          </div>
+        </div>
+        <div className="editor" aria-hidden="true">
+          <div><i /> <i /> <i /> <span>developer.ts</span></div>
+          <pre>{`const developer = {
+  name: "Godric Ikeji",
+  basedIn: "Lagos, NG",
+  builds: [
+    "Web applications",
+    "APIs"
+  ]
+}`}</pre>
+          <b>&lt;/&gt;</b>
         </div>
       </section>
 
       <section className="frame section" id="projects" tabIndex={-1} aria-labelledby="projects-title">
         <div className="section-heading">
-          <h2 id="projects-title">Featured work</h2>
-          <Link className="text-action" href="/projects">All projects <ArrowRight size={17} aria-hidden="true" /></Link>
+          <h2 id="projects-title">Selected <span>work</span></h2>
+          <Link className="text-action" href="/projects">Filter projects <ArrowRight size={17} aria-hidden="true" /></Link>
         </div>
         <div className="featured-grid">
-          {projects.filter((project) => project.featured).map((project) => <ProjectCard key={project.slug} project={project} large />)}
+          {projects.map((project) => <ProjectCard key={project.slug} project={project} large={project.featured} />)}
         </div>
       </section>
 
       <section className="frame section about" id="about" tabIndex={-1} aria-labelledby="about-title">
         <div className="about-intro">
-          <Image className="about-portrait" src="/pic.png" alt={profile.name} width={112} height={112} />
           <div>
-            <h2 id="about-title">About me</h2>
+            <h2 id="about-title">From workflow to <mark>software</mark></h2>
             <p>{profile.summary}</p>
           </div>
         </div>
@@ -61,21 +71,17 @@ export default function Page() {
         </section>
         <div className="about-block">
           <h3>Technical skills</h3>
-          <ul className="tags">{skills.map((skill) => <li key={skill}>{skill}</li>)}</ul>
-        </div>
-      </section>
-
-      <section className="frame section" id="building" aria-labelledby="building-title">
-        <div className="current-project">
-          <h2 id="building-title">Currently building</h2>
-          <p className="entry-meta eyebrow">Phoenix SMS · Backend in development</p>
-          <p>I’m working on the data model and API for student records, assessments, grading, and academic reporting.</p>
-          <Link className="text-action" href="/projects/phoenix-sms">Explore Phoenix SMS <ArrowRight size={17} aria-hidden="true" /></Link>
+          {Object.entries(skills).map(([category, items]) => (
+            <div className="skill" key={category}>
+              <h4>{category}</h4>
+              <ul className="tags">{items.map(skill => <li key={skill}>{skill}</li>)}</ul>
+            </div>
+          ))}
         </div>
       </section>
 
       <section className="frame section contact" id="contact" tabIndex={-1} aria-labelledby="contact-title">
-        <h2 id="contact-title">Let&apos;s build something together.</h2>
+        <h2 id="contact-title">Let&apos;s build something <em>together.</em></h2>
         <p>Have a project in mind, a collaboration opportunity or simply want to connect? Reach out directly.</p>
         <ul className="contact-options">
           {contactOptions.map(({ label, detail, Icon, href }) => (

@@ -4,10 +4,11 @@ import Link from 'next/link';
 import type { Project, ProjectImage } from '../lib/data';
 
 export function ProjectCover({ image, sizes }: { image?: ProjectImage; sizes: string }) {
+  if (!image) return null;
   return (
     <figure className="project-cover">
-      <Image src={image?.src ?? '/projects/fallback.svg'} alt={image?.alt ?? ''} fill sizes={sizes} />
-      {image?.kind !== 'screenshot' && <figcaption>{image ? 'Illustration' : 'Screenshot unavailable'}</figcaption>}
+      <Image src={image.src} alt={image.alt} fill sizes={sizes} />
+      {image.kind === 'illustration' && <figcaption>Illustration</figcaption>}
     </figure>
   );
 }
@@ -15,7 +16,7 @@ export function ProjectCover({ image, sizes }: { image?: ProjectImage; sizes: st
 export function ProjectFacts({ project }: { project: Project }) {
   return (
     <>
-      <p className="eyebrow project-meta">{project.category} <span aria-hidden="true">/</span> {project.status}</p>
+      <p className="eyebrow project-meta">{project.category}</p>
       <p>{project.description}</p>
       {project.stack.length > 0 && <ul className="tags" aria-label="Technology stack">
         {project.stack.map((tool) => <li key={tool}>{tool}</li>)}
@@ -51,6 +52,7 @@ export function ProjectCard({ project, heading: Heading = 'h3', large = false }:
         <Heading className="project-title"><Link href={`/projects/${project.slug}`}>{project.title}</Link></Heading>
         <ProjectFacts project={project} />
         <ProjectLinks project={project} />
+        <Link className="details" href={`/projects/${project.slug}`}>View details →</Link>
       </div>
     </article>
   );
