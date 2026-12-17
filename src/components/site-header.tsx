@@ -20,7 +20,7 @@ export function SiteHeader() {
       }
     }}>
       <div className="frame header-inner">
-        <Link className="wordmark" href="/" aria-label="Godric Ikeji home">GI</Link>
+        <Link className="wordmark" href="/" aria-label="GI — Godric Ikeji home">GI</Link>
         <button type="button" className="menu-toggle icon-button" ref={menu}
           aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open}
           aria-controls="primary-nav" onClick={() => setOpen(!open)}>
