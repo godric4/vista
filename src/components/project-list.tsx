@@ -20,7 +20,7 @@ export function ProjectList({ projects }: { projects: readonly Project[] }) {
       </label>
       <span className="sr-only" role="status">{visible.length} projects shown</span>
       <div className="project-grid">
-        {visible.map((project) => <ProjectCard key={project.slug} project={project} heading="h2" />)}
+        {visible.map((project) => <ProjectCard key={project.slug} project={project} />)}
       </div>
     </>
   );

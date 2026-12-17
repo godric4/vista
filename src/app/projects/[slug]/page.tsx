@@ -45,16 +45,11 @@ export default async function ProjectPage({ params }: Props) {
       <ProjectFacts project={project} />
       <ProjectLinks project={project} />
       <ProjectCover image={project.gallery[0] ?? project.illustration} sizes="(max-width: 940px) 100vw, 900px" />
-      {project.caseStudy && (
-        <div className="case-details">
-          {project.caseStudy.map(({ heading, text, points }) => (
-            <section key={heading}>
-              <h2>{heading}</h2>
-              {text && <p>{text}</p>}
-              {points && <ul>{points.map((point) => <li key={point}>{point}</li>)}</ul>}
-            </section>
-          ))}
-        </div>
+      {project.features && (
+        <section className="features">
+          <h2>Key features</h2>
+          <ul>{project.features.map(feature => <li key={feature}>{feature}</li>)}</ul>
+        </section>
       )}
       {project.gallery.slice(1).map((image) => <ProjectCover key={image.src} image={image} sizes="(max-width: 940px) 100vw, 900px" />)}
     </main>

@@ -10,8 +10,8 @@ export interface Project {
   description: string
   category: string
   stack: readonly string[]
-  featured: boolean
-  caseStudy?: readonly { heading: string; text?: string; points?: readonly string[] }[]
+  featuredOrder?: number
+  features?: readonly string[]
   gallery: readonly ProjectImage[]
   illustration?: ProjectImage
   links?: { github?: string; demo?: string; caseStudy?: string }
@@ -35,8 +35,8 @@ type TimelineEntry = {
 
 export const profile: Profile = {
   name: 'Godric Ikeji',
-  role: 'Software developer',
-  summary: 'I’m a software developer based in Lagos, Nigeria. I build responsive applications and APIs, and work with product teams to turn business workflows into usable software.',
+  role: 'Frontend Developer',
+  summary: 'I’m a frontend developer based in Lagos, Nigeria. I work with product teams to make everyday tasks easier through responsive websites and web applications.',
   email: 'godricikeji@gmail.com',
   phone: '+234 916 0932 246',
   socials: [
@@ -66,69 +66,63 @@ const screenshot = (src: string, alt: string): ProjectImage => ({ src, alt, kind
 export const projects: readonly Project[] = [
   {
     slug: 'kivesta', title: 'Kivesta', category: 'Business management · CRM · PWA',
-    featured: true,
-    description: 'A mobile-first workspace for small businesses to record sales, manage customers, and track credit and outstanding payments.',
-    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'PostgreSQL', 'Dexie.js', 'IndexedDB', 'PWA'],
+    featuredOrder: 1,
+    description: 'A mobile-first workspace where small businesses record sales, manage customers and track unpaid balances.',
+    stack: ['Next.js', 'TypeScript', 'Supabase', 'React', 'Tailwind CSS', 'PostgreSQL', 'Dexie.js', 'IndexedDB', 'PWA'],
     gallery: [screenshot('/projects/kivesta-workspace.webp', 'Kivesta workspace overview with sales, customer records, outstanding payments, and payment charts')],
     links: { demo: 'https://kivesta.online/' },
-    caseStudy: [
-      { heading: 'Problem and approach', text: 'Small businesses need a straightforward way to track sales and what customers owe. Kivesta brings those records into a mobile-first workspace designed with intermittent connectivity in mind.' },
-      { heading: 'What the preview shows', points: ['Sales, customer, and outstanding balance workflows', 'An overview dashboard for sales activity and payment collection', 'Reporting and a customer credit workflow'] },
-      { heading: 'My contributions', text: 'I worked on frontend development as part of the product team.', points: ['Frontend architecture, project structure, and responsive interfaces', 'Authentication and onboarding interfaces', 'Dashboard and business management screens', 'PWA foundations, backend integration requirements, and technical documentation'] },
-    ],
+    features: ['Sales and payment dashboard', 'Customer credit records', 'Reports on outstanding balances'],
   },
   {
     slug: 'collaboboard', title: 'CollaboBoard', category: 'Productivity · Task management',
-    description: 'A Kanban-style workspace for organizing tasks into columns, tracking priorities and due dates, and keeping work visible.',
-    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Zustand'], featured: true,
+    description: 'A Kanban board for organizing tasks, setting priorities and tracking deadlines.',
+    stack: ['Next.js', 'TypeScript', 'Zustand', 'React', 'Tailwind CSS'], featuredOrder: 3,
     gallery: [
       screenshot('/projects/collaboboard.webp', 'CollaboBoard workspace and boards dashboard'),
       screenshot('/projects/collaboboard-empty-workspace.webp', 'CollaboBoard empty workspace with the Create your first board action'),
     ],
     links: { demo: 'https://collabo-board-flame.vercel.app/', github: 'https://github.com/godric4/collabo-board' },
-    caseStudy: [
-      { heading: 'Problem and approach', text: 'A visual board gives users one place to organize work and track progress. Columns represent workflow stages and cards carry task information.' },
-      { heading: 'Key features', points: ['Board, column, and task management', 'Tags, Markdown task descriptions, and due dates', 'Persistent local board state and keyboard-accessible controls'] },
-      { heading: 'Technical decisions', text: 'Zustand manages the board state. Browser storage persists the workspace and BroadcastChannel simulates updates across tabs in the same browser.' },
-    ],
+    features: ['Custom boards and columns', 'Task tags, Markdown descriptions and due dates', 'Keyboard controls and locally saved boards'],
   },
   {
     slug: 'phoenix-sms', title: 'Phoenix SMS', category: 'Education technology · School administration',
-    featured: true,
+    featuredOrder: 2,
     description: 'A school management system focused on student records, assessments, grading, and academic reports.',
     links: { demo: 'https://phoenix-sms.vercel.app/' },
-    stack: ['Node.js', 'Express', 'TypeScript', 'Prisma', 'PostgreSQL'], gallery: [screenshot('/projects/phoenix.webp', 'Phoenix school management homepage with portal access')],
-    caseStudy: [
-      { heading: 'Problem and approach', text: 'Schools need a consistent workflow for academic records, assessment processing, and report publication. The current work focuses on the data model, business rules, and REST API.' },
-      { heading: 'Development scope', points: ['Student and teacher records, classes, subjects, sessions, and terms', 'Configurable assessments and grading', 'Report generation, approval, and publishing workflows'] },
-    ],
+    stack: ['Node.js', 'Express', 'PostgreSQL', 'TypeScript', 'Prisma'], gallery: [screenshot('/projects/phoenix.webp', 'Phoenix school management homepage with portal access')],
+    features: ['Class and subject records', 'Configurable assessments and grading', 'Report approval and publishing'],
   },
   {
     slug: 'lorine', title: "Lorine", category: 'E-commerce',
-    description: 'A storefront for searching and browsing products, reviewing their details, and adding items to a shopping cart.',
-    stack: ['React'], featured: false,
+    description: 'A dessert shop where customers can search the menu, view product details and add treats to their cart.',
+    stack: ['React'],
     gallery: [screenshot('/projects/lorine.webp', 'Lorine dessert storefront and its featured products')],
     links: { demo: 'https://lorinecakes.netlify.app', github: 'https://github.com/godric4/lorine' },
   },
   {
     slug: 'allure', title: "Allure by Rita", category: 'Beauty services',
-    description: 'A beauty parlor website featuring services, pricing, and booking.',
-    stack: [], featured: false,
+    description: 'A salon website where clients can compare services, check prices and book an appointment.',
+    stack: [], featuredOrder: 4,
     gallery: [screenshot('/projects/allure.webp', 'Allure by Rita’s beauty services website')],
     links: { demo: 'https://allurebyrita.vercel.app/' },
   },
   {
     slug: 'bar-and-lounge', title: 'Godriche Bar & Lounge', category: 'Hospitality',
-    description: 'A responsive venue website that introduces the lounge and presents its menu and events.',
-    stack: ['JavaScript'], featured: false,
+    description: 'A guide to the lounge, its menu and upcoming events.',
+    stack: ['JavaScript'],
     gallery: [screenshot('/projects/bar-and-lounge.webp', 'The Godriché Bar and Lounge homepage')],
     links: { demo: 'https://godrichelounge.netlify.app/' },
   },
   {
     slug: 'content-marketer-portfolio', title: "Sylvia Omachi", category: 'Personal portfolio',
-    description: 'A portfolio site for content marketer Sylvia Omachi.',
-    stack: [], featured: false,
+    description: 'A portfolio showcasing Sylvia Omachi’s content marketing services and client work.',
+    stack: [],
     gallery: [screenshot('/sy.png', 'Sylvia Omachi’s content marketing portfolio homepage')],
     links: { demo: 'https://thesylviaomachi.vercel.app' },
   },
 ]
+
+export const featuredProjects = projects
+  .filter(project => project.featuredOrder !== undefined)
+  .sort((a, b) => (a.featuredOrder ?? Infinity) - (b.featuredOrder ?? Infinity))
+  .slice(0, 4)

@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRef, useState } from 'react';
 
 const links = [
-  ['Work', '/#projects'], ['About', '/#about'], ['Contact', '/#contact'],
+  ['Work', '/projects'], ['About', '/#about'], ['Contact', '/#contact'],
 ];
 
 export function SiteHeader() {
@@ -20,7 +20,7 @@ export function SiteHeader() {
       }
     }}>
       <div className="frame header-inner">
-        <Link className="wordmark" href="/" aria-label="GI — Godric Ikeji home">GI</Link>
+        <Link className="wordmark" href="/" aria-label="GI — Godric Ikeji home" />
         <button type="button" className="menu-toggle icon-button" ref={menu}
           aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open}
           aria-controls="primary-nav" onClick={() => setOpen(!open)}>
@@ -30,7 +30,7 @@ export function SiteHeader() {
           {links.map(([label, href]) => <Link key={href} href={href} onClick={(event) => {
             if (open) {
               setOpen(false);
-              const target = document.getElementById(href.slice(2));
+              const target = href.startsWith('/#') && document.getElementById(href.slice(2));
               if (target) {
                 event.preventDefault();
                 window.history.pushState(null, '', href);

@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
-import { ArrowDown, ArrowRight, ArrowUpRight, Mail, MessageCircleMore, Phone } from 'lucide-react'
+import { ArrowDown, ArrowRight, Mail, MessageCircleMore, Phone } from 'lucide-react'
 import Link from 'next/link'
 import { ProjectCard } from '@/components/project-card'
-import { experience, profile, projects, skills } from '@/lib/data'
+import { experience, profile, featuredProjects, skills } from '@/lib/data'
 
 export const metadata: Metadata = { alternates: { canonical: '/' } }
 
@@ -21,11 +21,10 @@ export default function Page() {
           <p className="eyebrow hero-label">{profile.role} / Lagos, Nigeria</p>
           <h1 id="hero-title">Godric<br />Ikeji<span>.</span></h1>
           <div className="hero-intro">
-          <p>I build web applications and APIs for everyday work, from tracking sales to managing school records.</p>
-          <div className="actions">
-            <a className="button primary" href="#projects">View projects <ArrowDown size={17} aria-hidden="true" /></a>
-            <a className="text-action" href={contactOptions[0].href}>Chat on WhatsApp <ArrowUpRight size={17} aria-hidden="true" /></a>
-          </div>
+            <p>Building intuitive web experiences and reliable software systems.</p>
+            <div className="actions">
+              <a className="button primary" href="#projects">Explore my work <ArrowDown size={17} aria-hidden="true" /></a>
+            </div>
           </div>
         </div>
         <div className="editor" aria-hidden="true">
@@ -35,7 +34,7 @@ export default function Page() {
   basedIn: "Lagos, NG",
   builds: [
     "Web applications",
-    "APIs"
+    "Responsive websites"
   ]
 }`}</pre>
           <b>&lt;/&gt;</b>
@@ -44,12 +43,12 @@ export default function Page() {
 
       <section className="frame section" id="projects" tabIndex={-1} aria-labelledby="projects-title">
         <div className="section-heading">
-          <h2 id="projects-title">Selected <span>work</span></h2>
-          <Link className="text-action" href="/projects">Filter projects <ArrowRight size={17} aria-hidden="true" /></Link>
+          <h2 id="projects-title">Featured <span>Work</span></h2>
         </div>
         <div className="featured-grid">
-          {projects.map((project) => <ProjectCard key={project.slug} project={project} large={project.featured} />)}
+          {featuredProjects.map((project) => <ProjectCard key={project.slug} project={project} featured />)}
         </div>
+        <Link className="button primary collection-link" href="/projects">View all projects <ArrowRight size={20} aria-hidden="true" /></Link>
       </section>
 
       <section className="frame section about" id="about" tabIndex={-1} aria-labelledby="about-title">
